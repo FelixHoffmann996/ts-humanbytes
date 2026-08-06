@@ -9,3 +9,19 @@ export function formatBytes(n: number): string {
   }
   return "";
 }
+
+/** Parse a human-readable byte size into its byte count. */
+export function parseBytes(value: string): number {
+  const match = value.trim().match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*(B|KB|MB|GB|TB|PB)$/i);
+  if (!match) {
+    throw new TypeError(`Invalid byte size: ${value}`);
+  }
+
+  const amount = Number(match[1]);
+  const unit = match[2].toUpperCase();
+  const bytes = amount * 1024 ** UNITS.indexOf(unit);
+  if (!Number.isFinite(bytes)) {
+    throw new RangeError(`Byte size is out of range: ${value}`);
+  }
+  return bytes;
+}
