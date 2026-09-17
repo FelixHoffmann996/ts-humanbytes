@@ -1,10 +1,10 @@
 # Human-readable byte sizes
 
-Format byte counts as KB/MB/GB and parse them back — dependency-free.
+I needed a fast way to format byte counts into KB, MB, or GB and parse those strings back into integers without pulling in a heavy npm package.
 
-No dependencies, no service to run — just the standard library.
+This TypeScript module relies entirely on the standard library. There are no external dependencies to install or backend services to configure.
 
 ```
 humanbytes.ts
 ```
-See the test next to the source for usage.
+Check the test file located next to the implementation to see how the formatting and parsing logic actually behaves in practice.
